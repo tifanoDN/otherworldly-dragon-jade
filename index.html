@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otherworldly Dragon Jade | Tifano</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg1:#13232b; --bg2:#0d141b; --panel:#15242d; --panel2:#0f1c24; --line:#33515d;
+    --gold:#f4cf83; --text:#ebf3f7; --muted:#9fb5c0; --green:#7fe0ad; --red:#ff7b7b; --blue:#79c9ff;
+  }
+  body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at top,#244345 0%, var(--bg1) 35%, var(--bg2) 90%);color:var(--text)}
+  main{max-width:1220px;margin:auto;padding:24px 18px 42px}
+  nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  nav strong{margin-right:auto;color:var(--gold);letter-spacing:4px}
+  a{color:inherit;text-decoration:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;border:1px solid #725f3a;background:#101922;color:var(--text);font-weight:700;cursor:pointer}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.gold{background:var(--gold);color:#181b1e;border-color:#b38b38}
+  .btn.paypal{background:#ffc439;color:#003087;border-color:#d7a826}
+  .btn.green{background:#113826;border-color:#2c7f56;color:#d6ffea}
+  .btn.red{background:#3a1717;border-color:#934141;color:#ffe2e2}
+  .btn.blue{background:#173040;border-color:#477ea3;color:#dff5ff}
+  header{text-align:center;padding:34px 0 26px}
+  header small{display:block;letter-spacing:3px;color:var(--gold);margin-bottom:8px}
+  h1{margin:6px 0 10px;font:700 clamp(30px,5vw,58px)/1.05 Georgia,serif;color:var(--gold)}
+  header p{max-width:860px;margin:0 auto;color:#bdd0d9}
+  .grid{display:grid;grid-template-columns:1.2fr .9fr;gap:18px}
+  .panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+  .panel h2,.panel h3{margin:0 0 12px}
+  .subtle{color:var(--muted);font-size:14px}
+  .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .controls label,.budget label{display:block;font-size:13px;color:#bad0da;margin-bottom:6px}
+  select,input[type="number"]{width:100%;padding:12px;border-radius:10px;border:1px solid #405f6c;background:#0f1b23;color:white;font:inherit}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+  .stat{background:#10202a;border:1px solid #294552;border-radius:14px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:28px;color:var(--gold);line-height:1.05;margin-top:4px}
+  .current-box{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px;align-items:center}
+  .jade-visual{min-height:180px;border-radius:16px;border:1px solid #3b5c68;background:radial-gradient(circle at 50% 28%,rgba(203,140,255,.32),transparent 42%),radial-gradient(circle at 50% 65%,rgba(255,209,78,.12),transparent 52%),#10202a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .jade-visual:before{content:"";width:94px;height:114px;background:linear-gradient(180deg,#f1c8ff,#8b48c7);clip-path:polygon(50% 0%,100% 31%,82% 76%,50% 100%,18% 76%,0% 31%);box-shadow:0 0 26px rgba(203,140,255,.55);display:block}
+  .jade-visual:after{content:"";position:absolute;inset:auto 50% 10px auto;transform:translateX(50%);width:160px;height:36px;background:radial-gradient(ellipse at center,rgba(244,207,131,.4),transparent 72%)}
+  .level-badge{position:absolute;top:12px;left:12px;background:#0d1820;border:1px solid #466371;border-radius:999px;padding:8px 12px;font-weight:800;color:var(--gold)}
+  .status-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;background:#10202a;border:1px solid #395561;font-size:13px}
+  .success{color:var(--green)} .fail{color:var(--red)} .warn{color:#ffd98d}
+  .budget{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+  .toggle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .toggle input{accent-color:#7fe0ad;transform:scale(1.15)}
+  .history{max-height:360px;overflow:auto;padding-right:4px}
+  .log{padding:10px 12px;border-bottom:1px solid #223743;font-size:14px}
+  .log:last-child{border-bottom:0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid #314a56;padding:8px 7px;text-align:center}
+  th{background:#1b303a;color:#f2dba1;position:sticky;top:0}
+  .table-wrap{max-height:470px;overflow:auto;border:1px solid #314a56;border-radius:12px}
+  .mini{font-size:12px;color:#9db3be}
+  .tips{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .tip{background:#10202a;border:1px solid #28424d;border-radius:16px;padding:16px}
+  .footer-note{margin-top:14px;color:#94adba;font-size:13px}
+  @media (max-width:980px){.grid,.tips,.current-box{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.budget{grid-template-columns:1fr}.controls{grid-template-columns:1fr}}
+  @media (max-width:620px){.stats-grid{grid-template-columns:1fr}.actions .btn{width:100%}}
+</style>
+</head>
+<body><main><nav>
+    <a class="btn" href="https://tifanodn.github.io/">← Home</a>
+    <a class="btn" href="https://tifanodn.github.io/dragon-jade-simulator/">Dragon Jade List</a>
+    <strong>TIFANO</strong>
+    <a class="btn" href="https://www.youtube.com/c/ryduzengaming" target="_blank" rel="noopener">YouTube</a>
+    <a class="btn paypal" href="https://www.paypal.com/ncp/payment/U4JBJWY85QZDC" target="_blank" rel="noopener">Support via PayPal</a>
+  </nav><header><small>DRAGON NEST SEA · ENHANCEMENT SIMULATOR</small><h1>Otherworldly Dragon Jade</h1><p>Enhancement +0 to +20 · Enhanced Skill · Supplied Dimensional &amp; Otherworldly enhancement tables</p></header>
+<section class="grid"><div class="panel"><h2>Interactive Simulator</h2><p class="subtle">Simulation assumption: failure retains the current level, consumes all materials, and does not destroy the jade. No pity modeled.</p><div class="current-box"><div class="jade-visual"><div class="level-badge" id="level">+0</div></div><div><div class="controls"><div><label>Starting level</label><select id="start"></select></div><div><label>Target level</label><select id="target"></select></div></div><div class="actions"><button class="btn gold" id="apply">Apply starting level</button><button class="btn green" id="once">Enhance once</button><button class="btn blue" id="auto">Auto to target</button><button class="btn red" id="reset">Reset</button></div><p id="next" class="status-pill"></p></div></div><div class="toggle"><label><input type="checkbox" id="unlimited" checked> Unlimited materials</label></div><div class="controls" id="budget"><div><label>Available Gold (remaining)</label><input type="number" id="bg" min="0" step="1" value="500000"></div><div><label>Otherworldly Core (remaining)</label><input type="number" id="bf" min="0" step="1" value="1000"></div><div><label>High Purity Otherworldly Core (remaining)</label><input type="number" id="ba" min="0" step="1" value="100"></div><div><label>Flawless Core (remaining)</label><input type="number" id="bc" min="0" step="1" value="100"></div></div><h3 style="margin-top:18px">Simulation totals</h3><div class="stats-grid" id="totals"></div><h3 style="margin-top:18px">Current stats</h3><div class="stats-grid" id="stats"></div></div><div class="panel"><h2>Enhancement History</h2><p id="message" role="status">Ready to enhance.</p><div class="history" id="history"></div><h3 style="margin-top:24px">Expected cost to target</h3><p class="subtle">Mathematical average from current level, not a guarantee.</p><div class="stats-grid" id="expected"></div><div class="tip" style="margin-top:18px"><h3>Quick Tips</h3><p>+1 to +10 are guaranteed. +11 to +15 use High Purity Otherworldly Cores; +16 to +20 use Flawless Core. No disassembly at +16 to +20.</p><p class="subtle">The +16–20 gold costs use the column explicitly labeled for Otherworldly Dragon Jade (2,000 / 2,000 / 3,000 / 3,000 / 5,000), not the separate general gold column. Failure behavior is not specified in the supplied tables. Levels +1–15 are labeled Skill Final Damage in the source; +16–20 are labeled Skill ATK Increase. Otherworldly Core names are inferred from the jade type. +0 skill and cooldown values and attribute effects below +16 are not specified.</p></div></div></section><section class="panel" style="margin-top:18px"><h2>Full Enhancement Reference</h2><div class="table-wrap"><table><thead><tr><th>Level</th><th>Success rate</th><th>Gold</th><th>Otherworldly Core</th><th>High Purity Otherworldly Core</th><th>Flawless Core</th><th>Skill Final Damage / ATK increase</th><th>Cooldown decrease</th><th>Attribute ATK increase</th></tr></thead><tbody id="rows"></tbody></table></div><p class="footer-note">Source: Supplied Dimensional &amp; Otherworldly enhancement and +16–20 effect tables. Unofficial fan-made simulator by Tifano.</p></section></main><script>
+const rates=[0,100,100,100,100,100,100,100,100,100,100,15,10,7,5,3,20,12,7,4,2];
+const gold=[0,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,2000,2000,3000,3000,5000];
+const broken=[0,2,2,4,4,15,11,11,13,13,25,0,0,0,0,0,0,0,0,0,0]; const purity=[2,3,4,4,5];
+const skill=[null,125,250,375,500,625,750,875,1000,1125,1250,1375,1500,1625,1750,2500,2660,2820,2980,3140,3300]; const cd=i=>i===0?"—":i<5?"0%":i<10?"5%":"20%"; const skillText=i=>skill[i]===null?"—":skill[i]+"%";
+const attr=[1,2,3,5,10], names=['Gold','Otherworldly Core','High Purity Otherworldly Core','Flawless Core'], ids=['bg','bf','ba','bc'];
+const costs=i=>[gold[i],broken[i],i>=11&&i<=15?purity[i-11]:0,i>=16?1:0];
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});let l=0,a=0,f=0,used=[0,0,0,0],logs=[];
+function cards(id,values){$(id).innerHTML=values.map(([k,v])=>`<div class="stat"><span class="mini">${k}</span><b>${v}</b></div>`).join('')}
+function render(){ $('level').textContent='+'+l; $('next').textContent=l===20?'Maximum enhancement reached':`Next +${l+1}: ${rates[l+1]}% · `+costs(l+1).map((v,j)=>v?fmt(v)+' '+names[j]:'').filter(Boolean).join(' · ');$('once').disabled=l===20;$('auto').disabled=l>=Number($('target').value);cards('totals',[['Attempts',a],['Successes',a-f],['Failures',f],...used.map((v,j)=>[names[j]+' used',fmt(v)])]);cards('stats',[['Skill Final Damage / ATK increase',skillText(l)],['Cooldown decrease',cd(l)],['Attribute ATK increase',l>=16?attr[l-16]+'%':'—']]);let ea=0,ec=[0,0,0,0];for(let i=l+1;i<=Number($('target').value);i++){ea+=100/rates[i];costs(i).forEach((v,j)=>ec[j]+=v*100/rates[i])}cards('expected',[['Attempts',fmt(ea)],...ec.map((v,j)=>[names[j],fmt(v)])]);$('history').innerHTML=logs.slice(-500).reverse().map(x=>`<div class="log ${x.ok?'success':'fail'}">${x.text}</div>`).join('');}
+function attempt(){if(l>=20)return false;let i=l+1,c=costs(i);if(!$('unlimited').checked){let b=ids.map(id=>Number($(id).value));if(b.some((v,j)=>!Number.isSafeInteger(v)||v<c[j])){$('message').textContent='Stopped: insufficient or invalid materials.';return false;}ids.forEach((id,j)=>$(id).value=b[j]-c[j]);}a++;c.forEach((v,j)=>used[j]+=v);let ok=Math.random()*100<rates[i];if(ok)l++;else f++;let text=`#${a} · ${ok?'SUCCESS':'FAILED'} · +${i-1} → +${l} · ${rates[i]}% · `+c.map((v,j)=>v?fmt(v)+' '+names[j]:'').filter(Boolean).join(' / ');logs.push({ok,text});$('message').textContent=text;return true;}
+function reset(level=0){l=level;a=f=0;used=[0,0,0,0];logs=[];$('message').textContent='Ready to enhance.';render()}
+for(let i=0;i<=20;i++){for(let id of ['start','target'])$(id).add(new Option('+'+i,i));let row=document.createElement('tr');row.innerHTML=[`+${i}`,i?rates[i]+'%':'—',...costs(i).map(v=>v?fmt(v):'—'),skillText(i),cd(i),i>=16?attr[i-16]+'%':'—'].map(v=>`<td>${v}</td>`).join('');$('rows').append(row)}$('target').value=20;$('apply').onclick=()=>reset(Number($('start').value));$('reset').onclick=()=>{$('start').value=0;$('target').value=20;ids.forEach((id,j)=>$(id).value=[500000,1000,100,100][j]);reset()};$('once').onclick=()=>{attempt();render()};$('auto').onclick=()=>{let t=Number($('target').value),n=0;while(l<t&&n++<10000&&attempt()){}if(l>=t)$('message').textContent='Target +'+t+' reached!';else if(n>10000)$('message').textContent='Attempt limit reached.';render()};$('target').onchange=render;$('unlimited').onchange=()=>ids.forEach(id=>$(id).disabled=$('unlimited').checked);$('unlimited').onchange();render();
+</script></body></html>
